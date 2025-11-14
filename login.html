@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header: same as main site -->
+  <header>
+    <h1>UNIVERSITY OF NIGERIA ONLINE STUDENT FORM SUBMISSION</h1>
+  </header>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Student Login</h2>
+      <p>Enter your JAMB Reg No to continue</p>
+
+      <input type="text" id="jambReg" placeholder="Enter JAMB Reg No">
+
+      <div id="errorMsg" class="error"></div>
+
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const jambReg = document.getElementById('jambReg').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      // Clear previous error message
+      errorMsg.textContent = "";
+
+      // Correct JAMB Format: 12 digits + 2 capital letters
+      const jambPattern = /^[0-9]{12}[A-Z]{2}$/;
+
+      // Check for empty input
+      if (jambReg === "") {
+        errorMsg.textContent = "Please enter your JAMB Registration Number.";
+        return;
+      }
+
+      // Check pattern
+      if (!jambPattern.test(jambReg)) {
+        errorMsg.textContent = "Invalid JAMB Reg Number! Format: 12 digits + 2 CAPITAL letters.";
+        return;
+      }
+
+      // Save valid login info
+      localStorage.setItem("jambReg", jambReg);
+
+      // Redirect to your form submission page
+      window.location.href = "index.html";   // CHANGE this if your main page has a different name
+    }
+  </script>
+
+</body>
+</html>

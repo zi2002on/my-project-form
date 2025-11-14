@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Form Submission</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <script>
+    // Check if student is logged in
+    const jambReg = localStorage.getItem('jambReg');
+    if (!jambReg) {
+      // If not logged in, redirect back to login page
+      window.location.href = 'login.html';
+    } else {
+      console.log("Welcome, JAMB Number:", jambReg);
+    }
+  </script>
+  <div class="logout-btn">
+   <button class="logout-btn" onclick="logout()" style="background:red; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">Logout</button>
+
+   <script>
+     function logout() {
+       localStorage.removeItem('jambReg');
+       window.location.href = 'login.html';
+     }
+   </script>
+   </div>
+  <!-- Heading -->
+  <header>
+    <h1>UNIVERSITY OF NIGERIA ONLINE STUDENT FORM SUBMISSION</h1>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Left Side: Student Info Form -->
+    <div class="left-panel">
+      <h2>Student Info</h2>
+      <form id="studentForm">
+        <label>Full Name:</label>
+        <input type="text" name="fullname" placeholder="Enter your full name">
+        
+        <label>Session:</label>
+        <input type="number" name="session" placeholder="Enter your session (e.g, 2025/2026)">
+       
+        <label>Faculty:</label>
+        <input type="text" name="faculty" placeholder="Enter your Faculty">
+
+        <label>Department:</label>
+        <input type="text" name="department" placeholder="Enter your department">
+
+        <label>Passport Photo:</label>
+        <input type="file" name="passport">
+      </form>
+    </div>
+
+    <!-- Right Side: Required Documents -->
+    <div class="right-panel">
+      <h2>Required Documents</h2>
+      <div class="documents-grid">
+        <label>Admission Letter:
+          <input type="file" name="admission_letter">
+        </label>
+
+        <label>O’Level Result:
+          <input type="file" name="olevel_result">
+        </label>
+
+        <label>Birth Certificate:
+          <input type="file" name="birth_certificate">
+        </label>
+
+        <label>Local Government Identification:
+          <input type="file" name="identification">
+        </label>
+
+        <label>School Fees Receipt:
+          <input type="file" name="school_fees_receipt">
+        </label>
+
+        <label>Student Personal Information:
+          <input type="file" name="student_personal_inormation">
+        </label>
+
+        <label>Acceptance Fee:
+          <input type="file" name="acceptance_fee">
+        </label>
+
+        <label>Jamb Score:
+          <input type="file" name="jamb_score">
+        </label>
+
+        <label>Letter of Undertaking:
+          <input type="file" name="letter_of_undertaking">
+        </label>
+
+        <label>Screening Result:
+          <input type="file" name="screening_result">
+        </label>
+      </div>
+
+    </div>
+    </div>
+  <!-- remove me -->
+    <div class="submit-section">
+      <button type="submit" form="studentForm">Submit</button>
+    </div>
+  
+</body>
+
+</html>

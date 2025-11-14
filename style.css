@@ -1,0 +1,299 @@
+/* General Page Setup */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+
+  /* Background image setup */
+  background-image: url("WhatsApp Image 2025-09-09 at 02.28.07_09b62c17.jpg"); 
+  background-size: cover;      
+  background-repeat: no-repeat;
+  min-height: 100vh;   
+  background-position:center;       
+}
+/* Heading */
+header {
+  border: 2px solid black;
+  padding: 20px;
+  margin: 20px auto;
+  display: inline-block;
+  border-radius: 8px;
+  background: white;
+}
+header h1 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Two-part layout */
+.container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  margin: 20px;
+  gap: 40px;
+}
+
+/* Left panel (form) */
+.left-panel {
+  flex: 1;
+  max-width: 400px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: left;
+}
+.left-panel h2 {
+  margin-bottom: 15px;
+}
+.left-panel form {
+  display: flex;
+  flex-direction: column;
+}
+.left-panel label {
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+.left-panel input {
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.left-panel button {
+  background: green;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.left-panel button:hover {
+  background: darkgreen;
+}
+
+/* Right panel (documents) */
+.right-panel {
+  flex: 1;
+  max-width: 520px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0px 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+.right-panel h2 {
+  margin-bottom: 15px;
+}
+.right-panel ul {
+  list-style: square;
+  padding-left: 20px;
+}
+.right-panel li {
+  margin-bottom: 5px;
+}
+.submit-section {
+  margin: 0px 0 0;
+  text-align: center;
+  width: auto;
+  transform: translateX(-50%);
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  z-index: 1000;
+}
+.submit-section button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  background: green;
+  color: white;
+  margin-left: 73rem;
+  margin-top: -1.9rem;
+}
+.submit-section button:hover {
+  background: darkgreen;
+}
+.right-panel {
+  padding: 20px;
+}
+
+/* Grid layout */
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 20px;
+  flex-wrap: wrap;
+  max-height: none;
+  overflow: visible; 
+}
+
+/* Make labels look neat */
+.documents-grid label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+}
+
+.documents-grid input[type="file"] {
+  margin-top: 8px;
+}
+/* Keep header centered as it is */
+header {
+  border: 2px solid black;
+  padding: 20px;
+  margin: 20px auto;
+  display: block;
+  border-radius: 8px;
+  background: white;
+  text-align: center;
+  position: relative;
+  width: fit-content;
+}
+
+/* Logout button styling */
+.logout-btn {
+  position: absolute;
+  top: 25px; /* adjust based on your header height */
+  right: 40px;
+}
+
+.logout-btn button  { /* distance from right edge of the website */
+  background: red;
+  transform: translateY(-50%);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: darkred;
+}
+/* Login Page Styling */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  min-height:calc(100vh - 200px);
+  margin-top: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: left;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.login-box label {
+  font-weight: bold;
+  display: block;
+  margin: 10px 0 5px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-box button {
+  width: 100%;
+  background: green;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.login-box button:hover {
+  background: darkgreen;
+}
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-panel, .right-panel {
+    max-width: 90%;
+    margin: 10px 0;
+  }
+
+  .submit-section {
+    justify-content: center;
+    margin-top: 20px;
+    display: flex;
+    transform: none;
+    width: 100%;
+    
+  }
+
+  .submit-section button {
+    width: 80%; /* Make button wider on mobile */
+    max-width: 300px;
+    margin: 0;
+  }
+}
+
+  /* 📱 Mobile view: put Logout and Submit side-by-side at the bottom */
+@media (max-width: 768px) {
+  .bottom-buttons {
+    position: fixed;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+  }
+
+  .bottom-buttons button {
+    flex: 1;
+    padding: 9px 9px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    background: green;
+  }
+
+  .submit-btn:hover {
+    background: darkgreen;
+  }
+
+  .logout-btn {
+    background: red;
+  }
+
+  .logout-btn:hover {
+    background: darkred;
+  }
+}
